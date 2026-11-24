@@ -6,7 +6,6 @@ import type { Metadata, Viewport } from "next";
 import { Space_Grotesk as FontSans } from "next/font/google";
 import "./globals.css";
 import Aurora from "@/components/Aurora";
-import { SplashScreen } from "@/components/splash-screen";
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -136,10 +135,6 @@ export default function RootLayout({
             __html: `
               (function() {
                 try {
-                  if (sessionStorage.getItem('portfolio-intro-seen')) {
-                    document.documentElement.dataset.skipIntro = 'true';
-                  }
-                  sessionStorage.setItem('portfolio-intro-seen', 'true');
                   const theme = localStorage.getItem('theme');
                   if (theme !== 'dark') {
                     localStorage.setItem('theme', 'dark');
@@ -158,7 +153,6 @@ export default function RootLayout({
           fontSans.variable
         )}
       >
-        <SplashScreen portraitSrc={DATA.avatarUrl} />
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 bg-[#110e16]">
           <Aurora colorStops={["#7cff67", "#b497cf", "#5227ff"]} speed={1} blend={0.5} amplitude={1} />
         </div>

@@ -1,5 +1,5 @@
 import { BlurFade } from "@/components/magicui/blur-fade";
-import { Terminal } from "@/components/ui/terminal";
+import { AnimatedSpan, Terminal, TypingAnimation } from "@/components/ui/terminal";
 import { BLUR_FADE_DELAY } from "./constants";
 import styles from "./cli-tools-section.module.css";
 
@@ -23,88 +23,56 @@ export function CLIToolsSection() {
             </div>
           </div>
           <div className="space-y-4 w-full px-4">
-            <Terminal sequence={false} className={`w-full max-w-full ${styles.terminal}`}>
-              <span className="text-muted-foreground">
+            <Terminal sequence className={`w-full max-w-full ${styles.terminal}`}>
+              <AnimatedSpan className="text-muted-foreground">
                 # Install with npm. Requires Node.js 22.18 or newer.
-              </span>
-              <span className="text-green-500">
+              </AnimatedSpan>
+              <TypingAnimation className="text-green-500" duration={30}>
                 npm install -g @ungaaaabungaaa/qeth
-              </span>
-              <span className="mt-2 text-muted-foreground">
+              </TypingAnimation>
+              <AnimatedSpan className="mt-2 text-muted-foreground">
                 # Or install with Homebrew.
-              </span>
-              <span className="text-green-500">
+              </AnimatedSpan>
+              <TypingAnimation className="text-green-500" duration={30}>
                 brew install ungaaaabungaaa/tap/qeth
-              </span>
-              <span className="mt-2 text-muted-foreground">
+              </TypingAnimation>
+              <AnimatedSpan className="mt-2 text-muted-foreground">
                 # See available commands and options.
-              </span>
-              <span className="text-blue-500">qeth --help</span>
-              <span className="mt-2 text-muted-foreground">
+              </AnimatedSpan>
+              <TypingAnimation className="text-blue-500" duration={30}>
+                qeth --help
+              </TypingAnimation>
+              <AnimatedSpan className="mt-2 text-muted-foreground">
                 # 1. Check local documents or chunk JSON for duplicates and missing fields.
-              </span>
-              <span className="text-blue-500">
+              </AnimatedSpan>
+              <TypingAnimation className="text-blue-500" duration={25}>
                 qeth rag scan ./docs --json
-              </span>
-              <span className="mt-2 text-muted-foreground">
+              </TypingAnimation>
+              <AnimatedSpan className="mt-2 text-muted-foreground">
                 # 2. Summarize timings, errors, tokens, and supplied costs in a saved trace.
-              </span>
-              <span className="text-blue-500">
+              </AnimatedSpan>
+              <TypingAnimation className="text-blue-500" duration={25}>
                 qeth trace ./run.json --json
-              </span>
-              <span className="mt-2 text-muted-foreground">
+              </TypingAnimation>
+              <AnimatedSpan className="mt-2 text-muted-foreground">
                 # 3. Crawl one site with page/depth limits and robots.txt checks.
-              </span>
-              <span className="text-blue-500">
+              </AnimatedSpan>
+              <TypingAnimation className="text-blue-500" duration={20}>
                 qeth crawl https://example.com --max-pages 5 --max-depth 1 --json
-              </span>
-              <span className="mt-2 text-muted-foreground">
+              </TypingAnimation>
+              <AnimatedSpan className="mt-2 text-muted-foreground">
                 # 4. Plan an offline survey route from a GeoJSON polygon.
-              </span>
-              <span className="text-blue-500">
+              </AnimatedSpan>
+              <TypingAnimation className="text-blue-500" duration={25}>
                 qeth mission plan ./area.geojson --spacing 20 --speed 5 --json
-              </span>
-              <span className="mt-2 text-muted-foreground">
+              </TypingAnimation>
+              <AnimatedSpan className="mt-2 text-muted-foreground">
                 # Reports print to the terminal. Add --out to save a new JSON file.
-              </span>
-              <span className="text-blue-500">
+              </AnimatedSpan>
+              <TypingAnimation className="text-blue-500" duration={20}>
                 qeth trace ./run.json --json --out ./trace-report.json
-              </span>
+              </TypingAnimation>
             </Terminal>
-            <div className="flex flex-wrap items-center justify-center gap-4 text-sm">
-              <a
-                href="https://github.com/ungaaaabungaaa/qeth"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center rounded-md px-2 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
-              >
-                GitHub &amp; documentation
-              </a>
-              <a
-                href="https://www.npmjs.com/package/@ungaaaabungaaa/qeth"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center rounded-md px-2 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
-              >
-                npm package
-              </a>
-              <a
-                href="https://github.com/ungaaaabungaaa/homebrew-tap#install-qeth"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center rounded-md px-2 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
-              >
-                Homebrew
-              </a>
-              <a
-                href="https://medium.com/@ungaaaabungaaa/qeth-four-local-checks-before-a-bigger-ai-workflow-4fe9ef2400c7"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center rounded-md px-2 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
-              >
-                Read the Qeth article
-              </a>
-            </div>
           </div>
         </BlurFade>
       </div>
